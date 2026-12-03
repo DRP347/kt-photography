@@ -149,6 +149,39 @@ jobs:
                           visible = wall.locator(".memory-wall__tile:visible").count()
                           if visible != (8 if width <= 700 else 14):
                               fail(route,f"Unexpected visible Memory Wall tile count: {visible}")
+                          geometry = wall.evaluate("""wall => {
+                              const cols = innerWidth <= 700 ? 3 : 5;
+                              const bounds = wall.getBoundingClientRect();
+                              const cw = bounds.width / cols, ch = bounds.height / 3;
+                              const cells = new Map();
+                              const issues = [];
+                              const center = Math.floor(cols / 2);
+                              const neighbours = new Set(['0,' + center, '1,' + (center-1), '1,' + (center+1), '2,' + center]);
+                              for (const child of wall.children) {
+                                  if (getComputedStyle(child).display === 'none') continue;
+                                  const r = child.getBoundingClientRect();
+                                  const col = Math.round((r.left - bounds.left) / cw);
+                                  const row = Math.round((r.top - bounds.top) / ch);
+                                  const key = row + ',' + col;
+                                  if (cells.has(key)) issues.push('Overlapping cell ' + key);
+                                  cells.set(key, child);
+                                  if (Math.abs(r.width-cw)>1.5 || Math.abs(r.height-ch)>1.5 ||
+                                      Math.abs(r.left-bounds.left-col*cw)>1.5 ||
+                                      Math.abs(r.top-bounds.top-row*ch)>1.5 ||
+                                      row<0 || row>2 || col<0 || col>=cols) issues.push('Misaligned tile ' + key);
+                                  if (child.classList.contains('memory-wall__mark')) {
+                                      if (key !== '1,'+center) issues.push('Logo is not centered');
+                                  } else {
+                                      const img = child.querySelector('img');
+                                      if (neighbours.has(key) !== (child.dataset.tone === 'mono')) issues.push('Wrong tonal placement ' + key);
+                                      if (neighbours.has(key) && (!img || getComputedStyle(img).filter !== 'grayscale(1)')) issues.push('Missing monochrome styling ' + key);
+                                  }
+                              }
+                              if (cells.size !== cols*3) issues.push('Missing grid cells');
+                              return issues;
+                          }""")
+                          for issue in geometry:
+                              fail(route, "Memory Wall: " + issue)
                           for selector, label in [("#our-stories","stories"),("#home-film","film"),('[data-editorial-layer="testimonials"]',"testimonials"),('[data-editorial-layer="about"]',"about")]:
                               loc=page.locator(selector)
                               if loc.count():
