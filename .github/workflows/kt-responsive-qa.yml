@@ -178,6 +178,14 @@ jobs:
                                   }
                               }
                               if (cells.size !== cols*3) issues.push('Missing grid cells');
+                              if (cols === 5) {
+                                  if (!cells.get('1,0')?.classList.contains('memory-wall__tile--fill-five') ||
+                                      !cells.get('2,1')?.classList.contains('memory-wall__tile--celebration')) issues.push('Swapped photographs are not in their approved positions');
+                              }
+                              if (innerWidth >= 1101 && matchMedia('(orientation: landscape)').matches && bounds.height < innerHeight - 2) issues.push('Wall does not fill desktop viewport');
+                              const handoff = wall.nextElementSibling;
+                              const stories = handoff?.querySelector('.selected-stories');
+                              if (!stories || Math.abs(stories.getBoundingClientRect().top - bounds.bottom) > 2) issues.push('Extra space before Stories handoff');
                               return issues;
                           }""")
                           for issue in geometry:
