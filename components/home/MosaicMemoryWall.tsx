@@ -13,7 +13,7 @@ const tiles = [
   ["fill-six", "/Ceremonies/hero-mosaic/khushali-akshay-haldi-embrace-18.jpg", "A joyful embrace during haldi", "mono", true],
   ["fill-four", "/drive-media/monika-aman/wedding/monika-aman-wedding-917.webp", "Aman and Monika during their wedding", "colour", false],
   ["right", "/drive-media/monika-aman/wedding/monika-aman-wedding-916.webp", "Aman and Monika beneath the floral canopy", "colour", false],
-  ["celebration", "/drive-media/dhavani-gaurav/wedding/dhavani-gaurav-wedding-500.webp", "Dhwani and Gaurav during their wedding ceremony", "colour", false],
+  ["celebration", "/drive-media/aamir-binish/wedding/aamir-binish-wedding-105.webp", "A wedding couple smiling together against red drapery", "colour", false],
   ["coast", "/Ceremonies/hero-mosaic/amrith-chetali-coastal-5595.jpg", "Amrith and Chetali together by the coast", "mono", true],
   ["left", "/drive-media/aamir-binish/wedding/aamir-binish-wedding-137.webp", "Aamir and Binish in a wedding portrait", "colour", true],
   ["ritual", "/drive-media/saurav-khushboo/wedding/saurav-khushboo-wedding-981.webp", "Saurav and Khushboo during their wedding", "colour", false]
