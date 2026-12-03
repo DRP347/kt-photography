@@ -96,8 +96,8 @@ h3 { font-size: var(--couple); }
   grid-template-rows: repeat(3, minmax(0, 1fr));
   grid-template-areas:
     "ceremony fill-one fill-three red fill-two"
-    "celebration smile mark fill-six fill-four"
-    "right fill-five coast left ritual";
+    "fill-five smile mark fill-six fill-four"
+    "right celebration coast left ritual";
   gap: 0;
   margin-top: var(--media-seam);
   aspect-ratio: 5 / 3;
@@ -111,7 +111,7 @@ h3 { font-size: var(--couple); }
 .memory-wall__tile--fill-three { grid-area: fill-three; --memory-focus: 50% 12%; --memory-zoom: 1; --memory-origin: 50% 50%; }
 .memory-wall__tile--red { grid-area: red; --memory-focus: 50% 30%; --memory-zoom: 1.08; --memory-origin: 50% 50%; }
 .memory-wall__tile--fill-two { grid-area: fill-two; --memory-focus: 50% 95%; --memory-zoom: 1.18; --memory-origin: 50% 48%; }
-.memory-wall__tile--celebration { grid-area: celebration; --memory-focus: 50% 50%; --memory-zoom: 1.65; --memory-origin: 50% 66%; }
+.memory-wall__tile--celebration { grid-area: celebration; --memory-focus: 50% 50%; --memory-zoom: 3.1; --memory-origin: 57% 53%; }
 .memory-wall__tile--smile { grid-area: smile; --memory-focus: 45% 10%; --memory-zoom: 1; --memory-origin: 50% 45%; }
 .memory-wall__tile--fill-six { grid-area: fill-six; --memory-focus: 50% 8%; --memory-zoom: 1; --memory-origin: 50% 50%; }
 .memory-wall__tile--fill-four { grid-area: fill-four; --memory-focus: 50% 52%; --memory-zoom: 1; --memory-origin: 50% 50%; }
@@ -122,6 +122,11 @@ h3 { font-size: var(--couple); }
 .memory-wall__tile--ritual { grid-area: ritual; --memory-focus: 50% 38%; --memory-zoom: 1; --memory-origin: 50% 50%; }
 .memory-wall__mark { grid-area: mark; display: grid; place-items: center; min-width: 0; min-height: 0; }
 .memory-wall__mark img { width: 58%; height: auto; }
+
+/* A desktop wall fills at least one screen, retaining equal rows at every height. */
+@media (min-width: 1101px) and (orientation: landscape) {
+  .memory-wall { min-height: 100svh; }
+}
 
 @media (max-width: 700px) {
   .memory-wall {
@@ -138,6 +143,8 @@ h3 { font-size: var(--couple); }
 
 /* Story selections are photographs and captions, without card containers. */
 .selected-stories { margin-top: var(--space-section); }
+/* The Stories handoff follows the mosaic without a separate blank band. */
+.memory-wall + .home-handoff > .selected-stories { margin-top: 0; }
 /* Height determines cover width; landscape covers retain their complete composition. */
 .selected-stories { container-type: inline-size; }
 .stories-heading { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: end; gap: 24px; padding-block: 20px 28px; }
