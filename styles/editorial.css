@@ -111,7 +111,7 @@ h3 { font-size: var(--couple); }
 .memory-wall__tile--fill-three { grid-area: fill-three; --memory-focus: 50% 12%; --memory-zoom: 1; --memory-origin: 50% 50%; }
 .memory-wall__tile--red { grid-area: red; --memory-focus: 50% 30%; --memory-zoom: 1.08; --memory-origin: 50% 50%; }
 .memory-wall__tile--fill-two { grid-area: fill-two; --memory-focus: 50% 95%; --memory-zoom: 1.18; --memory-origin: 50% 48%; }
-.memory-wall__tile--celebration { grid-area: celebration; --memory-focus: 50% 50%; --memory-zoom: 3.1; --memory-origin: 57% 53%; }
+.memory-wall__tile--celebration { grid-area: celebration; --memory-focus: 50% 42%; --memory-zoom: 1; --memory-origin: 50% 50%; }
 .memory-wall__tile--smile { grid-area: smile; --memory-focus: 45% 10%; --memory-zoom: 1; --memory-origin: 50% 45%; }
 .memory-wall__tile--fill-six { grid-area: fill-six; --memory-focus: 50% 8%; --memory-zoom: 1; --memory-origin: 50% 50%; }
 .memory-wall__tile--fill-four { grid-area: fill-four; --memory-focus: 50% 52%; --memory-zoom: 1; --memory-origin: 50% 50%; }
